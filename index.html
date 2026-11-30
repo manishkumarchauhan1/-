@@ -151,13 +151,13 @@ p { margin: 0 0 15px; }
 .btn.light { color: var(--navy); background: transparent; }
 .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px #10243a18; }
 
-/* Profile Photo Card (with MK Fallback) */
+/* Profile Photo Card — Matched to 3:4 Portrait Aspect Ratio */
 .profile-art {
-  height: 420px;
-  max-width: 360px;
+  aspect-ratio: 3 / 4;
+  max-width: 330px;
   width: 100%;
   margin-left: auto;
-  border-radius: 28px;
+  border-radius: 26px;
   background: linear-gradient(150deg, #193958, #071729);
   border: 4px solid #ffffff;
   position: relative;
@@ -171,13 +171,13 @@ p { margin: 0 0 15px; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
+  object-position: center 15%;
   display: block;
   position: relative;
   z-index: 2;
 }
 .profile-art .monogram {
-  font: 800 8rem Manrope;
+  font: 800 7.5rem Manrope;
   color: #fff;
   letter-spacing: -.1em;
   opacity: .9;
@@ -455,7 +455,12 @@ p { margin: 0 0 15px; }
   .hero-grid, .about-grid, .projectgrid, .skills, .certs, .learning, .edu, .contact-grid {
     grid-template-columns: 1fr;
   }
-  .profile-art { margin: 0 auto; height: 360px; max-width: 310px; }
+  .profile-art {
+    margin: 0 auto;
+    max-width: 285px;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+  }
   .hero { padding: 70px 0; }
   .section { padding: 65px 0; }
   .preview { height: 255px; }
@@ -502,9 +507,9 @@ p { margin: 0 0 15px; }
       </div>
     </div>
 
-    <!-- Profile Photo Slot (Falls back to MK monogram if assets/manish-profile.jpg is not found) -->
+    <!-- Profile Photo Slot — Aligned to 3:4 Portrait Aspect Ratio -->
     <div class="profile-art fade">
-      <img src="Manish Photo.jpg" alt="Manish Kumar — Profile Photo" onerror="this.style.display='none';">
+      <img src="assets/image_626628.jpg" alt="Manish Kumar — Profile Photo" onerror="this.style.display='none';">
       <div class="goldline"></div>
       <div class="orbit"></div>
       <div class="orbit orb2"></div>
