@@ -151,10 +151,10 @@ p { margin: 0 0 15px; }
 .btn.light { color: var(--navy); background: transparent; }
 .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px #10243a18; }
 
-/* Profile Photo Card — Matched to 3:4 Portrait Aspect Ratio */
+/* Profile Photo Card — Exact 3:4 Portrait Fit */
 .profile-art {
   aspect-ratio: 3 / 4;
-  max-width: 330px;
+  max-width: 340px;
   width: 100%;
   margin-left: auto;
   border-radius: 26px;
@@ -162,27 +162,30 @@ p { margin: 0 0 15px; }
   border: 4px solid #ffffff;
   position: relative;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   box-shadow: 0 28px 55px #0c1d3233;
 }
 .profile-art img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 15%;
+  object-position: center top;
   display: block;
-  position: relative;
-  z-index: 2;
 }
-.profile-art .monogram {
+.profile-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.profile-fallback .monogram {
   font: 800 7.5rem Manrope;
   color: #fff;
   letter-spacing: -.1em;
   opacity: .9;
 }
-.profile-art .orbit {
+.profile-fallback .orbit {
   position: absolute;
   border: 1px solid #ffffff30;
   border-radius: 50%;
@@ -191,7 +194,7 @@ p { margin: 0 0 15px; }
   top: -120px;
   right: -130px;
 }
-.profile-art .orb2 {
+.profile-fallback .orb2 {
   width: 300px;
   height: 300px;
   top: auto;
@@ -199,7 +202,7 @@ p { margin: 0 0 15px; }
   left: -180px;
   bottom: -170px;
 }
-.profile-art .caption {
+.profile-fallback .caption {
   position: absolute;
   bottom: 26px;
   left: 25px;
@@ -208,7 +211,7 @@ p { margin: 0 0 15px; }
   letter-spacing: .1em;
   text-transform: uppercase;
 }
-.profile-art .goldline {
+.profile-fallback .goldline {
   position: absolute;
   top: 30px;
   left: 30px;
@@ -507,14 +510,17 @@ p { margin: 0 0 15px; }
       </div>
     </div>
 
-    <!-- Profile Photo Slot — Aligned to 3:4 Portrait Aspect Ratio -->
+    <!-- Profile Photo Slot — Full 3:4 Portrait Fit -->
     <div class="profile-art fade">
-      <img src="Manish Photo.jpg" alt="Manish Kumar — Profile Photo" onerror="this.style.display='none';">
-      <div class="goldline"></div>
-      <div class="orbit"></div>
-      <div class="orbit orb2"></div>
-      <div class="monogram">MK</div>
-      <div class="caption">Business · Analytics · Product</div>
+      <img src="assets/image_626628.jpg" alt="Manish Kumar — Profile Photo"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="profile-fallback">
+        <div class="goldline"></div>
+        <div class="orbit"></div>
+        <div class="orbit orb2"></div>
+        <div class="monogram">MK</div>
+        <div class="caption">Business · Analytics · Product</div>
+      </div>
     </div>
   </div>
 </header>
